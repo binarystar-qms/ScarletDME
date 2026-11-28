@@ -159,7 +159,7 @@ char* sysmsg(int msg_no) {
     }
     msg_file = open(path, O_RDONLY);
     if (msg_file < 0) {
-      sprintf(message, "[%d] Message file not found(%d %ld).", msg_no, dh_err,
+      sprintf(message, "[%d] Message file not found(%d %d).", msg_no, dh_err,
               process.os_error);
       return message;
     }

@@ -3,12 +3,11 @@ ENV DEBIAN_FRONTEND=noninteractive
 
 # Install build dependencies, SSH server, xinetd (client/server listeners), and rsync
 RUN mkdir /usr/src/ScarletDME && \
-	dpkg --add-architecture i386 && \
 	apt-get update && \
 	apt-get install -y \
-		gcc-multilib \
+		gcc \
 		make \
-		libcrypt-dev:i386 \
+		libcrypt-dev \
 		openssh-server \
 		xinetd \
 		rsync \
@@ -58,7 +57,7 @@ RUN cp /usr/src/ScarletDME/xinetd.d/qmserver /etc/xinetd.d/qmserver && \
 
 # Build and install as qmsys (matches ownership requirements in the Makefile)
 USER qmsys:qmusers
-RUN cd /usr/src/ScarletDME && (make clean || true) && make && make install datafiles
+RUN cd /usr/src/ScarletDME && (make clean || true) && make ARCH=-m64 && make ARCH=-m64 install datafiles
 WORKDIR /usr/qmsys
 USER root:root
 

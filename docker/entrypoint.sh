@@ -13,7 +13,7 @@ echo ""
 if [ ! -f /usr/qmsys/bin/qm ]; then
     echo "[0/3] Restoring data files into volume..."
     cd /usr/src/ScarletDME
-    make install datafiles
+    make ARCH=-m64 install datafiles
     echo "      Data files restored."
     echo ""
 fi

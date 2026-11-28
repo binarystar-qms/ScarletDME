@@ -299,7 +299,7 @@ void op_dtx() {
 
   descr = e_stack - 1;
   GetInt(descr);
-  n = sprintf(value, "%lX", descr->data.value);
+  n = sprintf(value, "%X", descr->data.value);
 
   p = s;
   if (n < min_width) {

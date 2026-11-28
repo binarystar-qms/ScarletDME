@@ -598,7 +598,7 @@ void op_inmata() {
     (e_stack++)->data.value = rows;
   } else /* Two dimension */
   {
-    s_len = sprintf(s, "%ld%c%ld", rows, (char)VALUE_MARK, cols);
+    s_len = sprintf(s, "%d%c%d", rows, (char)VALUE_MARK, cols);
 
     s_hdr = s_alloc((int32_t)s_len, &actual_size);
 

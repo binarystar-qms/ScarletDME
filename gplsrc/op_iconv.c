@@ -633,7 +633,7 @@ Private int32_t date_conversion(char* p) {
 
   days += day - 1;
 
-  sprintf(s, "%ld", days);
+  sprintf(s, "%d", days);
   k_dismiss();
   k_put_c_string(s, e_stack++);
 
@@ -1181,7 +1181,7 @@ Private int32_t masked_decimal_conversion(char* p) {
   q = s;
   if (neg)
     *(q++) = '-';
-  sprintf(q, "%lld", value);
+  sprintf(q, "%ld", value);
 
   /* Strip leading zeros */
 
@@ -1265,7 +1265,7 @@ int32_t iconv_time_conversion() {
     status = 0;
   }
 
-  sprintf(s, "%ld", time_value);
+  sprintf(s, "%d", time_value);
   k_dismiss();
   k_put_c_string(s, e_stack++);
 

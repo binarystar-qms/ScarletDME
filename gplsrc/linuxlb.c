@@ -85,7 +85,7 @@ char* Ltoa(value, string, radix) int32_t value;
 char* string;
 int radix; /* Ignored */
 {
-  sprintf(string, "%ld", value);
+  sprintf(string, "%d", value);
   return string;
 }
 

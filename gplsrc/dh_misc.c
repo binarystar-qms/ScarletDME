@@ -342,7 +342,7 @@ void op_grpstat() {
 
   /* Construct return data */
 
-  sprintf(result, "%ld%c%d%c%d%c%ld", byte_count, FIELD_MARK, (int)buffer_count,
+  sprintf(result, "%d%c%d%c%d%c%d", byte_count, FIELD_MARK, (int)buffer_count,
           FIELD_MARK, (int)record_count, FIELD_MARK, large_record_count);
 
 exit_op_grpstat:

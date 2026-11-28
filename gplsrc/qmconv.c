@@ -458,7 +458,7 @@ int process_file(char* filename) {
 
     while (read_block(sf, grp_offset, group_bytes, buffer.data)) {
       if (debug)
-        printf("%012LX: Group %ld, type %d\n", grp_offset, grp,
+        printf("%012LX: Group %d, type %d\n", grp_offset, grp,
                buffer.dh_block.block_type);
 
       /* What is this group? */
@@ -493,13 +493,13 @@ int process_file(char* filename) {
           break;
 
         default:
-          printf("Subfile %d, group %ld: Unknown block type (%d)\n", sf, grp,
+          printf("Subfile %d, group %d: Unknown block type (%d)\n", sf, grp,
                  buffer.dh_block.block_type);
           continue;
       }
 
       if (!write_block(sf, grp_offset, group_bytes, buffer.data)) {
-        printf("Subfile %d, group %ld: Write error\n", sf, grp);
+        printf("Subfile %d, group %d: Write error\n", sf, grp);
       }
 
       grp++;
@@ -559,7 +559,7 @@ int process_file(char* filename) {
 
     while (read_block(sf, grp_offset, group_bytes, buffer.data)) {
       if (debug)
-        printf("%012LX: Group %ld, type %d\n", grp_offset, grp,
+        printf("%012LX: Group %d, type %d\n", grp_offset, grp,
                buffer.dh_free_node.node_type);
 
       /* What is this node? */
@@ -607,13 +607,13 @@ int process_file(char* filename) {
           break;
 
         default:
-          printf("Subfile %d, node %ld: Unknown node type (%d)\n", sf, grp,
+          printf("Subfile %d, node %d: Unknown node type (%d)\n", sf, grp,
                  buffer.dh_free_node.node_type);
           continue;
       }
 
       if (!write_block(sf, grp_offset, group_bytes, buffer.data)) {
-        printf("Subfile %d, node %ld: Write error\n", sf, grp);
+        printf("Subfile %d, node %d: Write error\n", sf, grp);
       }
 
       grp++;

@@ -178,7 +178,7 @@ Fno Ref FLk  Fvar RLk      Mod MinMod ModVal     FlkTxn       Load Inh FreeOflw
 123  12 123 12345 123 12345678 123456 12345678 12345678 1234567890 123 1234ABCD
 */
 
-      printf("%s (%ld,%ld)\n", fptr->pathname, fptr->device, fptr->inode);
+      printf("%s (%u,%u)\n", fptr->pathname, fptr->device, fptr->inode);
 
       if (fptr->params.modulus != 0) /* DH file */
       {
@@ -232,7 +232,7 @@ RLid  Ct Hash User Fno    Txn Tp Hash     Id
   /* Group lock table */
 
   printf("=== GROUP LOCK TABLE ===\n");
-  printf("Max locks = %d, Count = %lu, Wait = %lu, Retry = %lu, Scan = %.1f\n",
+  printf("Max locks = %d, Count = %u, Wait = %u, Retry = %u, Scan = %.1f\n",
          (int)(sysseg->num_glocks), sysseg->gl_count, sysseg->gl_wait,
          sysseg->gl_retry,
          ((float)(sysseg->gl_scan)) / max(sysseg->gl_count, 1));
